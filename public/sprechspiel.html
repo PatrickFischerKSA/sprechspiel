@@ -105,6 +105,19 @@
       color: #dbeafe;
     }
 
+    .toggle {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      font-size: 0.92rem;
+      color: #dbeafe;
+    }
+
+    .toggle input {
+      transform: scale(1.1);
+    }
+
     .chip-row {
       display: flex;
       gap: 8px;
@@ -227,6 +240,11 @@
       </div>
       <div class="status" id="statusLine">Bereit für die Aufnahme.</div>
 
+      <label class="toggle">
+        <input type="checkbox" id="toggleHints" />
+        Hinweise anzeigen
+      </label>
+
       <div class="score">
         <div class="score-box"><strong id="scoreCorrect">0</strong>Korrekt</div>
         <div class="score-box"><strong id="scoreWrong">0</strong>Falsch</div>
@@ -243,8 +261,7 @@
           <div class="chip" id="taskType">Rhetorische Figur</div>
         </div>
         <p class="prompt" id="taskPrompt"></p>
-        <p class="hint" id="taskHint"></p>
-
+        <p class="hint" id="taskHint" style="display:none;"></p>
         <div>
           <div class="hint">Live‑Transkript:</div>
           <div class="speech-box" id="liveTranscript"></div>
@@ -334,7 +351,8 @@
       btnListen: document.getElementById("btnListen"),
       btnStop: document.getElementById("btnStop"),
       btnCheck: document.getElementById("btnCheck"),
-      btnNext: document.getElementById("btnNext")
+      btnNext: document.getElementById("btnNext"),
+      toggleHints: document.getElementById("toggleHints")
     };
 
     let current = null;
@@ -397,6 +415,7 @@
       ui.taskType.textContent = challenge.type;
       ui.taskPrompt.textContent = challenge.prompt;
       ui.taskHint.textContent = challenge.hint;
+      ui.taskHint.style.display = ui.toggleHints.checked ? "block" : "none";
       ui.feedbackBox.style.display = "none";
       ui.feedbackBox.textContent = "";
       ui.feedbackBox.className = "feedback";
@@ -519,6 +538,9 @@
 
     ui.btnCheck.addEventListener("click", evaluate);
     ui.btnNext.addEventListener("click", pickChallenge);
+    ui.toggleHints.addEventListener("change", () => {
+      ui.taskHint.style.display = ui.toggleHints.checked ? "block" : "none";
+    });
 
     setupSpeech();
     pickChallenge();
