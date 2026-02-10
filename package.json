@@ -1,0 +1,10 @@
+{
+  "name": "sprechspiel",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lernspiel mit Spracherkennung zu rhetorischen Figuren und logischen Schlüssen",
+  "license": "MIT",
+  "scripts": {
+    "start": "python3 -m http.server 8000"
+  }
+}
